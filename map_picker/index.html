@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>拖拽地图选择定位</title>
+    <link rel="stylesheet" href="/vendor/leaflet.css" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="map" aria-label="可拖动地图"></div>
+    <div class="shade"></div>
+
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">自定义定位</div>
+        <h1>拖动地图，把图钉放在目标位置</h1>
+      </div>
+      <div class="top-actions">
+        <button class="ghost" id="cancel-button" type="button">取消</button>
+        <button class="primary" id="confirm-button" type="button" disabled>确定</button>
+      </div>
+    </header>
+
+    <aside class="search-panel">
+      <input
+        id="search-input"
+        type="search"
+        autocomplete="off"
+        placeholder="搜索地点，或输入“经度,纬度”"
+      />
+      <button id="search-button" type="button">搜索</button>
+      <div id="search-status" role="status"></div>
+    </aside>
+
+    <div class="center-marker" aria-hidden="true">
+      <div class="pin-head"></div>
+      <div class="pin-stem"></div>
+      <div class="pin-shadow"></div>
+      <div class="pin-dot"></div>
+    </div>
+
+    <section class="bottom-panel">
+      <div class="coordinate-row">
+        <div>
+          <span class="label">当前中心点</span>
+          <strong id="coordinate-text">--</strong>
+        </div>
+        <div class="coordinate-copy">
+          <span id="coordinate-system-badge">GCJ-02</span>
+          <button id="copy-button" type="button">复制</button>
+        </div>
+      </div>
+
+      <div class="layer-row">
+        <span class="label">底图与坐标基准</span>
+        <div class="layer-buttons">
+          <button class="layer active" data-layer="gcj02" type="button">
+            高德地图 · GCJ-02
+          </button>
+          <button class="layer" data-layer="wgs84" type="button">
+            OpenStreetMap · WGS-84
+          </button>
+        </div>
+      </div>
+
+      <div class="tips">
+        鼠标按住地图拖动；滚轮或右下角按钮缩放。切换底图时脚本地转换中心坐标，保持相同物理位置。
+        确认后会自动把坐标回填到“WMPF 定位工具”窗口。
+      </div>
+    </section>
+
+    <script src="/vendor/leaflet.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
